@@ -12,7 +12,7 @@ import productRouter from "./routes/productRouter.js";
 import meRouter from "./routes/meRouter.js";
 import streamRouter from "./routes/streamRouter.js";
 import checkoutRouter from "./routes/checkoutRouter.js";
-
+import { polarWebhookHandler } from "./webhooks/polar.js";
 
 const env = getEnv();
 const app = express();
@@ -25,9 +25,9 @@ app.post("/webhooks/clerk", rawJson, (req, res) => {
   void clerkWebhookHandler(req, res);
 });
 
-// app.post("/webhooks/polar", rawJson, (req, res) => {
-//   void polarWebhookHandler(req, res);
-// });
+app.post("/webhooks/polar", rawJson, (req, res) => {
+  void polarWebhookHandler(req, res);
+});
 
 app.use(express.json());
 app.use(cors({ origin: env.FRONTEND_URL }));
